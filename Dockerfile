@@ -62,6 +62,9 @@ CMD ["npm", "run", "dev"]
 # --- 3. Production runtime (the default target) ------------------------------
 FROM node:22.23.4-alpine AS runtime
 
+# Apply Alpine security fixes published since the base image was built.
+RUN apk upgrade --no-cache
+
 # dumb-init becomes PID 1 and forwards signals properly. Without it Node runs
 # as PID 1, where it does not get default signal handlers - so `docker stop`
 # would be ignored until the 10s timeout and then SIGKILL, cutting off the
