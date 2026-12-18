@@ -382,31 +382,6 @@ let query bugs - a wrong operator, a condition that does not do what you think
 Every test starts against empty collections (`tests/setup/jest.setup.js`), so
 no test can depend on another one's leftovers.
 
-### Pinned dependency: `mongodb` < 7.6.0
-
-`package.json` carries an `overrides` entry pinning the MongoDB driver:
-
-```json
-"overrides": { "mongodb": "<7.6.0" }
-```
-
-**Why:** driver `7.6.0` drops the `driver` sub-document from the client
-handshake metadata when running inside Jest, and the server rejects the
-connection with:
-
-```
-MongooseServerSelectionError: Missing required sub-document 'driver'
-in the client metadata document
-```
-
-It reproduces on a bare Jest config with no project setup involved, and it
-does **not** happen outside Jest - the same connection works in a plain Node
-script. Driver `7.5.0` and below are unaffected.
-
-The range (rather than an exact pin) still allows 7.5.x patch releases.
-Remove the override once a 7.6.x release fixes the handshake, and re-run the
-suite to confirm.
-
 ### Coverage
 
 Thresholds are a **ratchet, not a target** - set just below current levels so

@@ -7,6 +7,7 @@
  * ignored.
  */
 
+const os = require("node:os");
 const mongoose = require("mongoose");
 
 // The app logs a fair amount on expected error paths (rejected signatures,
@@ -31,6 +32,9 @@ beforeAll(async () => {
   // the actual problem.
   await mongoose.connect(process.env.MONGO_URI, {
     serverSelectionTimeoutMS: 8000,
+    // Jest cannot load the driver's dynamic os import, which leaves its
+    // handshake metadata empty. Provide the Node adapter directly in tests.
+    runtimeAdapters: { os },
   });
 });
 
